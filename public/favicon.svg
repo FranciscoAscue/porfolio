@@ -1,29 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-  <g>
-    <path
-          d="M47.7 107.1c-5.5-5-7.2-15.7-4.9-23.4 4 4.9 9.6 6.4 15.4 7.3 8.9 1.3 17.6.8 25.9-3.2l2.8-1.7a18 18 0 0 1-7.2 20l-5.5 3.8c-5.6 3.8-7.2 8.2-5 14.7l.2.7a14 14 0 0 1-6.6-5.6 15.8 15.8 0 0 1-2.6-8.6c0-1.5 0-3-.2-4.5-.5-3.7-2.2-5.3-5.5-5.4-3.3-.1-5.9 2-6.6 5.2l-.2.7Z" />
-    <path
-          d="M16 82.4s16.5-8 33-8l12.4-38.3c.5-2 1.8-3.2 3.3-3.2 1.6 0 3 1.3 3.4 3.2l12.4 38.3c19.6 0 33 8 33 8l-28-76c-.8-2.3-2.2-3.7-4-3.7H48c-1.8 0-3.1 1.4-4 3.7l-28 76Z" />
-  </g>
-  <path fill="url(#a)"
-        d="M47.7 107.1c-5.5-5-7.2-15.7-4.9-23.4 4 4.9 9.6 6.4 15.4 7.3 8.9 1.3 17.6.8 25.9-3.2l2.8-1.7a18 18 0 0 1-7.2 20l-5.5 3.8c-5.6 3.8-7.2 8.2-5 14.7l.2.7a14 14 0 0 1-6.6-5.6 15.8 15.8 0 0 1-2.6-8.6c0-1.5 0-3-.2-4.5-.5-3.7-2.2-5.3-5.5-5.4-3.3-.1-5.9 2-6.6 5.2l-.2.7Z" />
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
 
-  <defs>
-    <linearGradient id="a" x1="64.7" x2="77.4" y1="119.2" y2="77.4" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#D83333" />
-      <stop offset="1" stop-color="#F041FF" />
+<svg
+   width="99.999992mm"
+   height="99.999985mm"
+   viewBox="0 0 99.999992 99.999985"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (1:1.4.3+202512261035+0d15f75042)"
+   sodipodi:docname="favicon.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="1.675609"
+     inkscape:cx="-232.7512"
+     inkscape:cy="188.58815"
+     inkscape:window-width="1600"
+     inkscape:window-height="847"
+     inkscape:window-x="0"
+     inkscape:window-y="28"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="99.999992"
+       height="99.999985"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient3"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0.20382166"
+         id="stop4" />
+      <stop
+         style="stop-color:#000000;stop-opacity:0.19384615;"
+         offset="1"
+         id="stop3" />
     </linearGradient>
+    <linearGradient
+       id="linearGradient1"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#000000;stop-opacity:0.11076923;"
+         offset="0"
+         id="stop1" />
+      <stop
+         style="stop-color:#ffffff;stop-opacity:1;"
+         offset="0.59872609"
+         id="stop2" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient1"
+       id="linearGradient2"
+       x1="-28.666027"
+       y1="62.03418"
+       x2="-19.280699"
+       y2="62.03418"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(7.6708344,0,0,7.6708346,304.83356,-355.0837)" />
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient3"
+       id="linearGradient4"
+       x1="-32.450619"
+       y1="58.388241"
+       x2="-24.716303"
+       y2="58.388241"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(7.6708344,0,0,7.6708346,304.83356,-355.0837)" />
   </defs>
-
-  <style>
-    g {
-      fill: #000;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      g {
-        fill: #FFF;
-      }
-    }
-  </style>
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-55.343331,-58.224849)">
+    <text
+       xml:space="preserve"
+       style="font-style:italic;font-variant:normal;font-weight:500;font-stretch:normal;font-size:97.4196px;font-family:Z003;-inkscape-font-specification:'Z003 Medium Italic';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:url(#linearGradient4);fill-opacity:1;stroke:none;stroke-width:16.8835;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1"
+       x="85.574532"
+       y="127.97128"
+       id="text1"
+       transform="scale(0.98986097,1.0102429)"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:97.4196px;font-family:C059;-inkscape-font-specification:C059;fill:url(#linearGradient4);fill-opacity:1;stroke:none;stroke-width:16.8835;stroke-dasharray:none;stroke-opacity:1"
+         x="85.574532"
+         y="127.97128">F</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:italic;font-variant:normal;font-weight:500;font-stretch:normal;font-size:97.4196px;font-family:Z003;-inkscape-font-specification:'Z003 Medium Italic';text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:url(#linearGradient2);fill-opacity:1;stroke:none;stroke-width:16.8835;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1"
+       x="120.88916"
+       y="156.62059"
+       id="text1-2"
+       transform="scale(0.98986097,1.0102429)"><tspan
+         sodipodi:role="line"
+         id="tspan1-1"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:97.4196px;font-family:C059;-inkscape-font-specification:C059;fill:url(#linearGradient2);fill-opacity:1;stroke:none;stroke-width:16.8835;stroke-dasharray:none;stroke-opacity:1"
+         x="120.88916"
+         y="156.62059">A</tspan></text>
+  </g>
 </svg>
