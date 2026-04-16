@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="es" data-astro-cid-ijnerlr2> <head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.1"><title>Blog | Francisco Ascue</title><meta name="description" content="Artículos, notas técnicas y materiales de trabajo de Francisco Ascue en bioinformática, Linux y análisis reproducible."><script>
+      (function () {
+        const savedTheme = localStorage.getItem("theme") || "dark";
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        const initialTheme =
+          savedTheme === "system"
+            ? prefersDark
+              ? "dark"
+              : "light"
+            : savedTheme;
+
+        if (initialTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script><script type="module">document.addEventListener("DOMContentLoaded",function(){window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",e=>{localStorage.getItem("theme")==="system"&&(e.matches?document.documentElement.classList.add("dark"):document.documentElement.classList.remove("dark"))})});</script><script>(function(){const postsData = "[{\"title\":\"Configurar Conda en Linux con Bash y Zsh\",\"description\":\"Instalación de Conda y ajustes del prompt en Zsh para trabajar con entornos limpios en Linux.\",\"date\":\"2024-10-25\",\"readTime\":\"7 min read\",\"image\":\"/assets/images/posts/post3.jpg\",\"slug\":\"conda-linux-zsh\",\"href\":\"/posts/conda-linux-zsh\"},{\"title\":\"Instalar MySQL y phpMyAdmin en Linux\",\"description\":\"Guía práctica para instalar MySQL, asegurar el usuario root y dejar phpMyAdmin funcionando en un entorno Linux local.\",\"date\":\"2024-10-18\",\"readTime\":\"9 min read\",\"image\":\"/assets/images/posts/post2.jpg\",\"slug\":\"mysql-phpmyadmin-linux\",\"href\":\"/posts/mysql-phpmyadmin-linux\"},{\"title\":\"Introducción a R para genómica reproducible\",\"description\":\"Una guía práctica para empezar a trabajar con R, scripts y manipulación de datos en contextos de genómica y bioinformática.\",\"date\":\"2024-10-12\",\"readTime\":\"8 min read\",\"image\":\"/assets/images/posts/post1.jpg\",\"slug\":\"introduccion-r-genomica\",\"href\":\"/posts/introduccion-r-genomica\"}]";
+const POSTS_PER_PAGE = 10;
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const allPosts = JSON.parse(postsData);
+        const postsPerPage = POSTS_PER_PAGE;
+        const totalPosts = allPosts.length;
+        const totalPages = Math.ceil(totalPosts / postsPerPage);
+        const formatter = new Intl.DateTimeFormat("es-PE", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+
+        function getCurrentPage() {
+          const urlParams = new URLSearchParams(window.location.search);
+          const page = urlParams.get("page");
+          return page ? parseInt(page, 10) : 1;
+        }
+
+        function getPageUrl(page) {
+          if (page === 1) {
+            return "/blog/";
+          }
+          return `/blog/?page=${page}`;
+        }
+
+        function formatDate(date) {
+          return formatter.format(new Date(date));
+        }
+
+        function renderPosts(page) {
+          const currentPage = Math.max(1, Math.min(page, totalPages));
+          const startIndex = (currentPage - 1) * postsPerPage;
+          const endIndex = startIndex + postsPerPage;
+          const postsToShow = allPosts.slice(startIndex, endIndex);
+          const postsContainer = document.getElementById("blog-posts-container");
+
+          if (!postsContainer) return;
+
+          postsContainer.innerHTML = postsToShow
+            .map(
+              (post) => `
+                <a
+                  href="${post.href}"
+                  class="group overflow-hidden rounded-[2rem] border border-neutral-200 bg-white/90 shadow-lg transition-transform duration-300 hover:-translate-y-1 dark:border-neutral-800 dark:bg-neutral-950/85"
+                >
+                  <img
+                    src="${post.image}"
+                    alt="${post.title}"
+                    class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div class="p-6">
+                    <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-500 dark:text-neutral-500">
+                      <span>${formatDate(post.date)}</span>
+                      <span>•</span>
+                      <span>${post.readTime}</span>
+                    </div>
+                    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+                      ${post.title}
+                    </h2>
+                    <p class="mt-3 text-sm leading-7 text-neutral-600 dark:text-neutral-400 sm:text-base">
+                      ${post.description}
+                    </p>
+                  </div>
+                </a>
+              `
+            )
+            .join("");
+        }
+
+        function renderPagination(page) {
+          const currentPage = Math.max(1, Math.min(page, totalPages));
+          const paginationContainer = document.getElementById(
+            "pagination-container"
+          );
+          const countContainer = document.getElementById("blog-count");
+
+          if (countContainer) {
+            countContainer.textContent = `${totalPosts} artículos`;
+          }
+
+          if (!paginationContainer) return;
+
+          if (totalPages <= 1) {
+            paginationContainer.innerHTML = "";
+            return;
+          }
+
+          let paginationHTML =
+            '<div class="flex flex-wrap justify-center items-center gap-2 mt-8">';
+
+          if (currentPage > 1) {
+            paginationHTML += `
+              <a
+                href="${getPageUrl(currentPage - 1)}"
+                class="px-3 py-1 text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+              >
+                Previous
+              </a>
+            `;
+          } else {
+            paginationHTML += `
+              <span class="px-3 py-1 text-sm font-medium text-neutral-600 dark:text-neutral-400 opacity-50 cursor-not-allowed">
+                Previous
+              </span>
+            `;
+          }
+
+          for (let i = 1; i <= totalPages; i++) {
+            const currentAttr = i === currentPage ? ' aria-current="page"' : "";
+            const currentClass =
+              i === currentPage
+                ? "bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900"
+                : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100";
+
+            paginationHTML += `
+              <a
+                href="${getPageUrl(i)}"${currentAttr}
+                class="w-8 h-8 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${currentClass}"
+              >
+                ${i}
+              </a>
+            `;
+          }
+
+          if (currentPage < totalPages) {
+            paginationHTML += `
+              <a
+                href="${getPageUrl(currentPage + 1)}"
+                class="px-3 py-1 text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
+              >
+                Next
+              </a>
+            `;
+          } else {
+            paginationHTML += `
+              <span class="px-3 py-1 text-sm font-medium text-neutral-600 dark:text-neutral-400 opacity-50 cursor-not-allowed">
+                Next
+              </span>
+            `;
+          }
+
+          paginationHTML += "</div>";
+          paginationContainer.innerHTML = paginationHTML;
+        }
+
+        function handlePaginationClick(e) {
+          const target = e.target.closest("a");
+          if (!target || !target.href) return;
+
+          const href = target.getAttribute("href");
+          if (href && href.startsWith("/blog/")) {
+            const url = new URL(href, window.location.origin);
+            const page = url.searchParams.get("page") || "1";
+
+            e.preventDefault();
+            window.history.pushState({ page }, "", href);
+            renderPosts(parseInt(page, 10));
+            renderPagination(parseInt(page, 10));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+
+        const currentPage = getCurrentPage();
+        renderPosts(currentPage);
+        renderPagination(currentPage);
+
+        const paginationContainer = document.getElementById(
+          "pagination-container"
+        );
+
+        if (paginationContainer) {
+          paginationContainer.addEventListener("click", handlePaginationClick);
+        }
+
+        window.addEventListener("popstate", function () {
+          const page = getCurrentPage();
+          renderPosts(page);
+          renderPagination(page);
+        });
+      });
+    })();</script><link rel="stylesheet" href="/_astro/blog.BwS3FPgr.css">
+<style>html,body{margin:0;padding:0;min-height:100%;overflow-x:hidden}.dot-hexagon-light[data-astro-cid-ijnerlr2]{background-image:radial-gradient(circle,#80808045 1px,transparent 1px),radial-gradient(circle,#80808045 1px,transparent 1px);background-size:24px 41.57px;background-position:0 0,12px 20.78px}.dot-hexagon-dark[data-astro-cid-ijnerlr2]{background-image:radial-gradient(circle,#ffffff35 1px,transparent 1px),radial-gradient(circle,#ffffff35 1px,transparent 1px);background-size:24px 41.57px;background-position:0 0,12px 20.78px}
+</style></head> <body class="min-h-screen flex flex-col bg-white dark:bg-neutral-900 transition-colors duration-300" data-astro-cid-ijnerlr2> <div class="fixed inset-0 z-0 pointer-events-none" data-astro-cid-ijnerlr2> <div class="absolute inset-0 -z-10 dot-hexagon-light dark:dot-hexagon-dark" data-astro-cid-ijnerlr2></div> <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_50%,transparent_0%,rgba(255,255,255,0.5)_60%,rgba(255,255,255,0.9)_85%,white_100%)] dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_50%,transparent_0%,rgba(23,23,23,0.5)_60%,rgba(23,23,23,0.9)_85%,rgb(23,23,23)_100%)] -z-10" data-astro-cid-ijnerlr2></div> <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[1200px] w-[1200px] rounded-full bg-neutral-400 opacity-10 blur-[100px]" data-astro-cid-ijnerlr2></div> </div> <main class="flex-1 relative z-10" data-astro-cid-ijnerlr2> <!-- Navigation Bar Component --><nav class="relative z-50"> <div class="container mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between"> <a href="/" class="text-xl font-bold text-neutral-700 hover:text-neutral-400 dark:text-neutral-300 dark:hover:text-neutral-100 transition-colors"> Francisco Ascue </a> <div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6"> <a href="/" class="text-neutral-600 hover:text-neutral-400 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors">Inicio</a> <a href="/projects/" class="text-neutral-600 hover:text-neutral-400 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors">Proyectos</a> <a href="/blog/" class="text-neutral-600 hover:text-neutral-400 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors">Blog</a> <a href="https://github.com/FranciscoAscue" target="_blank" rel="noreferrer" class="text-neutral-600 hover:text-neutral-400 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors">GitHub</a> <button id="theme-toggle" class="p-2 rounded-full text-neutral-600 hover:text-neutral-400 dark:text-neutral-400 dark:hover:text-neutral-200 transition-colors" title="Cambiar tema" aria-label="Cambiar tema"> <svg class="w-5 h-5 theme-icon-light hidden" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path> </svg> <svg class="w-5 h-5 theme-icon-dark hidden" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> </button> </div> </div> </div> </nav> <script type="module">document.addEventListener("DOMContentLoaded",function(){const e=document.getElementById("theme-toggle");if(!e)return;const n=e.querySelector(".theme-icon-light"),c=e.querySelector(".theme-icon-dark");function o(t){t?(n.classList.add("hidden"),c.classList.remove("hidden")):(n.classList.remove("hidden"),c.classList.add("hidden"))}const s=document.documentElement.classList.contains("dark");o(s),e.addEventListener("click",function(){const t=document.documentElement.classList.contains("dark"),d=t?"light":"dark";document.documentElement.classList.toggle("dark"),o(!t),localStorage.setItem("theme",d)})});</script> <section class="mx-auto mt-24 mb-16 w-full max-w-6xl px-4 sm:px-6 lg:px-8" data-astro-cid-ijnerlr2> <div class="rounded-[2rem] border border-neutral-200 bg-white/90 p-6 shadow-xl backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/85 sm:p-8" data-astro-cid-ijnerlr2> <p class="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-500" data-astro-cid-ijnerlr2> Blog y artículos </p> <h1 class="mt-4 text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 sm:text-4xl" data-astro-cid-ijnerlr2> Blog y artículos </h1> <p class="mt-4 max-w-3xl text-base leading-8 text-neutral-600 dark:text-neutral-400" data-astro-cid-ijnerlr2> Aquí comparto guías técnicas, materiales docentes y apuntes de trabajo sobre R, Linux, genómica, administración de entornos y herramientas que uso en cursos y proyectos reales. </p> <div class="mt-6 flex flex-wrap gap-2" data-astro-cid-ijnerlr2> <span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> Bioinformática </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> R para genómica </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> Linux </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> Conda </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> MySQL y phpMyAdmin </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> Pipelines reproducibles </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> Docencia aplicada </span><span class="rounded-full bg-neutral-100 px-3 py-1 text-sm text-neutral-700 dark:bg-neutral-900 dark:text-neutral-200" data-astro-cid-ijnerlr2> Análisis de datos </span> </div> </div> <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-astro-cid-ijnerlr2> <div data-astro-cid-ijnerlr2> <p class="text-sm uppercase tracking-[0.28em] text-neutral-500 dark:text-neutral-500" data-astro-cid-ijnerlr2>
+Archivo
+</p> <h2 class="mt-2 text-2xl font-bold text-neutral-900 dark:text-neutral-100" data-astro-cid-ijnerlr2>
+Artículos y publicaciones
+</h2> </div> <p id="blog-count" class="text-sm font-medium text-neutral-500 dark:text-neutral-500" data-astro-cid-ijnerlr2> 3 artículos
+</p> </div> <div id="blog-posts-container" class="mt-8 grid gap-6 md:grid-cols-2" data-astro-cid-ijnerlr2></div> <div id="pagination-container" data-astro-cid-ijnerlr2></div> </section> </main> <!-- Footer Component --><section class="relative text-gray-700"> <div class="container flex flex-col items-center justify-center min-h-[40px] mx-auto px-7 max-w-7xl sm:flex-row sm:min-h-[50px] bg-transparent py-4"> <a class="h-5 text-base group relative z-30 flex items-center space-x-1.5 text-neutral-700 dark:text-neutral-300 font-semibold" href="/"> <span class="text-xl -translate-y-0.5 group-hover:-rotate-12 group-hover:scale-[1.2] ease-in-out duration-300">✦</span> <span class="-translate-y-0.5">Francisco Ascue</span> </a> <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300 sm:ml-4 sm:pl-4 sm:border-l sm:border-neutral-700 dark:sm:border-neutral-300 sm:mt-0">
+© 2026 Francisco Ascue. Portafolio personal.
+</p> <span class="inline-flex justify-center mt-2 space-x-5 sm:ml-auto sm:mt-0 sm:justify-start"> <a href="https://www.linkedin.com/in/francisco-ascue-orosco-492a6712a/" target="_blank" rel="noreferrer" class="text-neutral-500 dark:text-neutral-400 hover:text-neutral-400 dark:hover:text-neutral-300"> <span class="sr-only">LinkedIn</span> <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"> <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V9.69H5.79V17.34H8.34ZM7.07 8.65C7.89 8.65 8.56 7.98 8.56 7.16C8.56 6.34 7.89 5.67 7.07 5.67C6.25 5.67 5.58 6.34 5.58 7.16C5.58 7.98 6.25 8.65 7.07 8.65ZM18.42 17.34V13.16C18.42 10.92 17.22 9.51 15.15 9.51C14.16 9.51 13.43 10.05 13.16 10.56V9.69H10.61C10.64 10.27 10.61 17.34 10.61 17.34H13.16V13.07C13.16 12.84 13.18 12.61 13.24 12.44C13.42 11.98 13.82 11.5 14.5 11.5C15.39 11.5 15.75 12.18 15.75 13.18V17.34H18.42Z"></path> </svg> </a> <a href="https://github.com/FranciscoAscue" target="_blank" rel="noreferrer" class="text-neutral-500 dark:text-neutral-400 hover:text-neutral-400 dark:hover:text-neutral-300"> <span class="sr-only">GitHub</span> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"> <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.12 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path> </svg> </a> <a href="mailto:francisco.ascue131@gmail.com" class="text-neutral-500 dark:text-neutral-400 hover:text-neutral-400 dark:hover:text-neutral-300"> <span class="sr-only">Email</span> <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path> </svg> </a> </span> </div> </section> </body></html>
